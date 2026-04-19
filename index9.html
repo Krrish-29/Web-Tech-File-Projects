@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, textarea { width: 300px; padding: 8px; margin: 5px 0; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background: #218838; }
+        #error { color: red; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form id="regForm" onsubmit="return validateForm()">
+        <label>First Name:</label><br>
+        <input type="text" id="firstName" placeholder="Enter first name"><br><br>
+        <label>Last Name:</label><br>
+        <input type="text" id="lastName" placeholder="Enter last name"><br><br>
+        <label>Email ID:</label><br>
+        <input type="text" id="email" placeholder="example@email.com"><br><br>
+        <label>Mobile Number:</label><br>
+        <input type="text" id="mobile" placeholder="10 digit number"><br><br>
+        <label>Password:</label><br>
+        <input type="password" id="password" placeholder="Create password"><br><br>
+        <label>Address:</label><br>
+        <textarea id="address" rows="4" placeholder="Enter your address"></textarea><br><br>
+        <button type="submit">Register</button>
+    </form>
+    <p id="error"></p>
+    <script>
+        function validateForm() {
+            // Get all field values
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const password = document.getElementById("password").value;
+            const address = document.getElementById("address").value.trim();
+            let errorText = "";
+            // Regular Expressions
+            const nameRegex = /^[A-Za-z\s]{2,50}$/;           // Letters and spaces only, 2-50 chars
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // Basic email validation
+            const mobileRegex = /^\d{10}$/;                   // Exactly 10 digits
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            // First Name Validation
+            if (firstName === "") errorText += "First Name is required.<br>";
+            else if (!nameRegex.test(firstName)) errorText += "First Name should contain only letters (2-50 characters).<br>";
+            // Last Name Validation
+            if (lastName === "") errorText += "Last Name is required.<br>";
+            else if (!nameRegex.test(lastName)) errorText += "Last Name should contain only letters (2-50 characters).<br>";
+            // Email Validation
+            if (email === "") errorText += "Email is required.<br>";
+            else if (!emailRegex.test(email)) errorText += "Invalid Email format.<br>";
+            // Mobile Validation
+            if (mobile === "") errorText += "Mobile Number is required.<br>";
+            else if (!mobileRegex.test(mobile)) errorText += "Mobile Number must be exactly 10 digits.<br>";
+            // Password Validation
+            if (password === "") errorText += "Password is required.<br>";
+            else if (!passwordRegex.test(password)) errorText += "Password must be at least 8 characters, include uppercase, lowercase, number & special character.<br>";
+            // Address Validation
+            if (address === "") errorText += "Address is required.<br>";
+            else if (address.length < 10) errorText += "Address should be at least 10 characters long.<br>";
+            // Display errors or success
+            if (errorText) {
+                document.getElementById("error").innerHTML = errorText;
+                return false;
+            } else {
+                document.getElementById("error").innerHTML = "";
+                alert("Registration Successful! ✅");
+                return true;
+            }
+        }
+    </script>
+</body>
+</html>

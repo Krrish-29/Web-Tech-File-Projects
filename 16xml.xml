@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+    <book id="1">
+        <title>Fundamentals of Web Development, 3rd ed. Boston, MA, USA: Pearson.</title>
+        <author>R. Connolly and R. Hoar</author>
+        <year>2021</year>
+    </book>
+    <book id="2">
+        <title>Web Development and Design Foundations with HTML5, 10th ed. Hoboken, NJ, USA: Pearson.</title>
+        <author>T. A. Felke-Morris</author>
+        <year>2020</year>
+    </book>
+    <book id="3">
+        <title>HTML5 and CSS3 All-in-One For Dummies, 3rd ed. Hoboken, NJ, USA: Wiley.</title>
+        <author>A. Harris</author>
+        <year>2014</year>
+    </book>
+    <book id="4">
+        <title>JavaScript: The Definitive Guide: Master the World's Most-Used Programming Language, 7th ed.
+Sebastopol, CA, USA: O'Reilly Media.</title>
+        <author>D. Flanagan</author>
+        <year>2020</year>
+    </book>
+</library>

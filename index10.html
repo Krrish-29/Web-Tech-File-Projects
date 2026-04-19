@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <ul id="myList">
+        <li>Item 1</li>
+    </ul>
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+
+    <script>
+        function addItem() {
+            let li = document.createElement("li");
+            li.appendChild(document.createTextNode("New Item"));
+            document.getElementById("myList").appendChild(li);
+        }
+        function removeItem() {
+            let list = document.getElementById("myList");
+            if(list.lastElementChild) {
+                list.removeChild(list.lastElementChild);
+            }
+        }
+    </script>
+</body>
+</html>
